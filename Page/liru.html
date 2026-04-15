@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>砺儒</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --text: #333;
+            --border: #ddd;
+        }
+
+        [data-theme="dark"] {
+            --bg: #121212;
+            --card-bg: #1e1e1e;
+            --text: #ffffff;
+            --border: #333;
+        }
+
+        body {
+            padding: 20px;
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.3s;
+            font-family: sans-serif;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+        }
+
+        #themeToggle {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .content {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* 回忆卡片 */
+        .memory-list {
+            margin-top: 30px;
+        }
+        .memory-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+        }
+        .memory-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .memory-img {
+            width: 100%;
+            border-radius: 8px;
+            max-height: 400px;
+            object-fit: cover;
+        }
+        .memory-time {
+            font-size: 12px;
+            color: #888;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="../index.html" class="back-btn">← 返回主页</a>
+        <button id="themeToggle">🌞</button>
+    </div>
+
+    <div class="content">
+        <h1>砺儒</h1>
+    </div>
+
+    <!-- 回忆展示区域 -->
+    <div class="memory-list" id="memoryList"></div>
+
+    <script>
+        // 黑夜白天切换
+        const toggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        toggle.addEventListener('click', () => {
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                toggle.textContent = '🌞';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                toggle.textContent = '🌙';
+            }
+        });
+
+        // 加载 砺儒 分类回忆
+        async function loadMemories() {
+            const listEl = document.getElementById('memoryList');
+
+            try {
+                const res = await fetch('http://127.0.0.1:5000/api/memories?category=liru');
+                const result = await res.json();
+
+                if (result.data && result.data.length > 0) {
+                    listEl.innerHTML = result.data.map(item => `
+                        <div class="memory-item">
+                            <div class="memory-text">${item.content}</div>
+                            <img src="http://127.0.0.1:5000${item.image_url}" class="memory-img" />
+                            <div class="memory-time">${item.create_time}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    listEl.innerHTML = '<p style="text-align:center;margin-top:30px;">暂无回忆</p>';
+                }
+            } catch (err) {
+                listEl.innerHTML = '<p style="text-align:center;margin-top:30px;">后端未启动</p>';
+            }
+        }
+
+        loadMemories();
+    </script>
+</body>
+</html>

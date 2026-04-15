@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --text: #333;
+            --border: #ddd;
+        }
+
+        [data-theme="dark"] {
+            --bg: #121212;
+            --card-bg: #1e1e1e;
+            --text: #ffffff;
+            --border: #333;
+        }
+
+        body {
+            padding: 20px;
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.3s;
+            font-family: sans-serif;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        #themeToggle {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .box {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        textarea, select, input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        button {
+            background: #007bff;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .del-btn {
+            background: #ff4444;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+        }
+
+        img, video {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .time {
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>管理后台</h1>
+        <button id="themeToggle">🌞</button>
+    </div>
+
+    <div class="box">
+        <textarea id="content" placeholder="写点什么...（可以只发文字）"></textarea>
+        <select id="category">
+            <option value="shenzhen">深圳</option>
+            <option value="school">学校/sziit</option>
+            <option value="friend">亲朋好友</option>
+            <option value="liru">砺儒</option>
+            <option value="travel">旅途</option>
+            <option value="collection">琐记</option>
+            <option value="china-foreign">中外</option>
+            <option value="history">个人历史</option>
+        </select>
+        <input type="file" id="file" accept="*">
+        <button onclick="publish()">发布回忆（图片/视频/文字都行）</button>
+    </div>
+
+    <div id="list"></div>
+
+    <script>
+        const toggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        toggle.addEventListener('click', () => {
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                toggle.textContent = '🌞';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                toggle.textContent = '🌙';
+            }
+        });
+
+        async function publish() {
+            const content = document.getElementById('content').value.trim();
+            const file = document.getElementById('file').files[0];
+            const category = document.getElementById('category').value;
+
+            if (!content && !file) {
+                alert("请输入文字或选择文件！");
+                return;
+            }
+
+            const fd = new FormData();
+            fd.append('content', content);
+            fd.append('category', category);
+            if (file) fd.append('file', file);
+
+            const res = await fetch('http://127.0.0.1:5000/api/memories', {
+                method: 'POST',
+                body: fd
+            });
+            const result = await res.json();
+            alert(result.msg);
+            loadList();
+        }
+
+        async function loadList() {
+            const res = await fetch('http://127.0.0.1:5000/api/memories');
+            const result = await res.json();
+            const data = result.data || [];
+
+            let html = '';
+            data.forEach(item => {
+                html += `
+                <div class="item">
+                    <button class="del-btn" onclick="del(${item.id})">🗑️ 删除这条回忆</button>
+                    <div>${item.content || ''}</div>
+                    ${item.file_type === 'image' ? `<img src="http://127.0.0.1:5000${item.file_url}">` : ''}
+                    ${item.file_type === 'video' ? `<video src="http://127.0.0.1:5000${item.file_url}" controls></video>` : ''}
+                    <div class="time">更新时间：${item.create_time}</div>
+                </div>
+                `;
+            });
+
+            document.getElementById('list').innerHTML = html;
+        }
+
+        // 删除按钮逻辑独立，永远可用
+        async function del(id) {
+            if (!confirm("确定删除？")) return;
+            await fetch(`http://127.0.0.1:5000/api/memories/${id}`, {
+                method: "DELETE"
+            });
+            loadList();
+        }
+
+        loadList();
+    </script>
+</body>
+</html>

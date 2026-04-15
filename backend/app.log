@@ -1,0 +1,77 @@
+2026-04-09 18:18:59,453 - __main__ - INFO - 成功加载dev环境配置
+2026-04-09 18:18:59,481 - __main__ - INFO - 数据库表创建成功
+2026-04-09 18:19:00,773 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://198.18.0.1:5000
+2026-04-09 18:19:00,773 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-04-09 18:19:04,277 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:19:04] "[33mGET / HTTP/1.1[0m" 404 -
+2026-04-09 18:19:10,456 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:19:10] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:19:27,101 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:19:27] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:47:14,299 - werkzeug - INFO - 198.18.0.1 - - [09/Apr/2026 18:47:14] "[33mGET / HTTP/1.1[0m" 404 -
+2026-04-09 18:47:25,272 - __main__ - INFO - 成功加载dev环境配置
+2026-04-09 18:47:25,286 - __main__ - INFO - 数据库表创建成功
+2026-04-09 18:47:26,575 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://198.18.0.1:5000
+2026-04-09 18:47:26,575 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-04-09 18:47:29,849 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:47:29] "[33mGET / HTTP/1.1[0m" 404 -
+2026-04-09 18:47:50,730 - routes - ERROR - 创建回忆未知错误：415 Unsupported Media Type: Did not attempt to load JSON data because the request Content-Type was not 'application/json'.
+2026-04-09 18:47:50,730 - utils - ERROR - 错误响应 - 码：500，信息：服务器内部错误
+2026-04-09 18:47:50,731 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:47:50] "POST /api/memories HTTP/1.1" 200 -
+2026-04-09 18:47:57,659 - routes - ERROR - 创建回忆未知错误：415 Unsupported Media Type: Did not attempt to load JSON data because the request Content-Type was not 'application/json'.
+2026-04-09 18:47:57,659 - utils - ERROR - 错误响应 - 码：500，信息：服务器内部错误
+2026-04-09 18:47:57,660 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:47:57] "POST /api/memories HTTP/1.1" 200 -
+2026-04-09 18:48:01,792 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:48:01] "[33mGET / HTTP/1.1[0m" 404 -
+2026-04-09 18:48:02,954 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:48:02] "[33mGET / HTTP/1.1[0m" 404 -
+2026-04-09 18:53:49,598 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://198.18.0.1:5000
+2026-04-09 18:53:49,598 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-04-09 18:53:49,599 - werkzeug - INFO -  * Restarting with stat
+2026-04-09 18:53:50,011 - werkzeug - WARNING -  * Debugger is active!
+2026-04-09 18:53:50,013 - werkzeug - INFO -  * Debugger PIN: 584-491-674
+2026-04-09 18:53:53,645 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:53:53] "[33mGET / HTTP/1.1[0m" 404 -
+2026-04-09 18:54:16,603 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:16] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:21,569 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:21] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:23,011 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:23] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:23,909 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:23] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:24,060 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:24] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:24,213 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:24] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:24,359 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:24] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:24,499 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:24] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:24,665 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:24] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:25,431 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:25] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:25,603 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:25] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:36,981 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:36] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:37,648 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:37] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:37,807 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:37] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:37,971 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:37] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:39,155 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:39] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:39,419 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:39] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:40,216 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:40] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:40,408 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:40] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:41,344 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:41] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:54:41,503 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:54:41] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:56:31,899 - routes - ERROR - 创建回忆未知错误：415 Unsupported Media Type: Did not attempt to load JSON data because the request Content-Type was not 'application/json'.
+2026-04-09 18:56:31,900 - utils - ERROR - 错误响应 - 码：500，信息：服务器内部错误
+2026-04-09 18:56:31,901 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:56:31] "POST /api/memories HTTP/1.1" 200 -
+2026-04-09 18:59:00,324 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:00] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:02,103 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:02] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:02,266 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:02] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:02,426 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:02] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:02,581 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:02] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:02,754 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:02] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:03,159 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:03] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:03,340 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:03] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:03,503 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:03] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:03,721 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:03] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:04,104 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:04] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:04,269 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:04] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:04,439 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:04] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:18,399 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:18] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 18:59:18,572 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 18:59:18] "[33mPOST /api/add HTTP/1.1[0m" 404 -
+2026-04-09 19:07:45,452 - werkzeug - INFO -  * Detected change in 'I:\\lxn\\backend\\app.py', reloading
+2026-04-09 19:07:45,582 - werkzeug - INFO -  * Restarting with stat
